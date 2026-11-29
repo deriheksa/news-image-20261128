@@ -1,26 +1,25 @@
-"""Copy the bundled entry.png to the output directory.
+"""Entry runner for news-image-20261128 (v48).
 
-Pure Python standard library, no network. The grader runs this program
-twice and both runs must write the same bytes, so it only copies the
-file byte for byte and writes nothing else.
+Copies the pre-rendered newspaper image entry.png that sits next to
+this file into /output/entry.png. Pure Python standard library only,
+no third-party packages, no network access.
 """
 
 import os
 import shutil
-from pathlib import Path
 
 
 def main():
-    here = Path(__file__).resolve().parent
-    source = here / "entry.png"
-    if not source.is_file():
-        raise SystemExit("entry.png not found next to main.py")
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / "entry.png"
+    here = os.path.dirname(os.path.abspath(__file__))
+    source = os.path.join(here, "entry.png")
+    if not os.path.isfile(source):
+        raise SystemExit("entry.png not found next to main.py: " + source)
+    target_dir = "/output"
+    os.makedirs(target_dir, exist_ok=True)
+    target = os.path.join(target_dir, "entry.png")
     shutil.copyfile(source, target)
-    if target.stat().st_size != source.stat().st_size:
-        raise SystemExit("copied entry.png size does not match the source")
+    size = os.path.getsize(target)
+    print("wrote", target, size, "bytes")
 
 
 if __name__ == "__main__":
